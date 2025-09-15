@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurum (AUR) — Digital Gold on BSC</title>
+  <meta name="description" content="Aurum (AUR) is a BEP-20 token on Binance Smart Chain. Transparent, fixed supply, contract verified on BscScan. Presale coming soon.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <img src="img/logo-512.png" alt="Aurum logo">
+        <h1>Aurum (AUR)</h1>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="card">
+        <span class="badge">🚧 Presale coming soon</span>
+        <h2>Digital Gold. Timeless Value.</h2>
+        <p class="lead">
+          Aurum (AUR) is a BEP-20 token on Binance Smart Chain built with transparency and simplicity.
+          Fixed supply, open-source and contract verified on BscScan.
+        </p>
+        <div class="btns">
+          <a class="btn primary" href="https://bscscan.com/address/0xad8e960ae1d06b5ab4b49a872649e90af040f91d" target="_blank">View on BscScan</a>
+          <button class="btn" id="copyContract">Copy Contract</button>
+          <button class="btn" id="addToWallet">Add to Wallet</button>
+        </div>
+        <div class="section kv">
+          <div class="card">
+            <div class="small">Contract</div>
+            <div class="copy">
+              <code id="contractText">0xad8e960ae1d06b5ab4b49a872649e90af040f91d</code>
+            </div>
+          </div>
+          <div class="card">
+            <div class="small">Network</div>
+            <div>Binance Smart Chain (BEP-20)</div>
+          </div>
+          <div class="card">
+            <div class="small">Symbol</div>
+            <div><strong>AUR</strong></div>
+          </div>
+          <div class="card">
+            <div class="small">Decimals</div>
+            <div>18</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/promo.png" alt="Aurum promo">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid">
+        <div class="card">
+          <h3>Transparency</h3>
+          <p class="lead">Open-source contract, verified on BscScan. Anyone can audit.</p>
+        </div>
+        <div class="card">
+          <h3>Fixed Supply</h3>
+          <p class="lead">1,000,000 AUR minted at deployment. No mint function in the contract.</p>
+        </div>
+        <div class="card">
+          <h3>Next Steps</h3>
+          <ul class="clean lead">
+            <li>Finalize automation & branding</li>
+            <li>Announce presale date</li>
+            <li>Create initial liquidity on PancakeSwap</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔥 NOVA SEÇÃO: Project Direction -->
+    <section class="section">
+      <div class="card">
+        <h2>🌟 Project Direction</h2>
+        <p class="lead">
+          Aurum (AUR) is not just another token. Our vision is to build a transparent, community-driven project that grows step by step.
+        </p>
+        <ul class="clean lead">
+          <li>Launching the presale in a fair and transparent way.</li>
+          <li>Creating initial liquidity on PancakeSwap.</li>
+          <li>Expanding visibility through partnerships and promotions.</li>
+          <li>Building a strong community around the idea of “Digital Gold”.</li>
+          <li>Exploring future utilities such as NFTs, staking and gamified experiences.</li>
+        </ul>
+        <p class="lead">
+          This is just the beginning — Aurum is being built with a long-term vision, combining the timeless value of gold with the opportunities of blockchain.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Aurum (AUR) • © 2025 • Built on BSC</div>
+      <div class="small">Telegram: <a href="https://t.me/+K89vByqHzvU2NGY0" target="_blank">Join</a></div>
+    </footer>
+  </div>
+
+<script>
+const contract = "0xad8e960ae1d06b5ab4b49a872649e90af040f91d";
+document.getElementById('copyContract').onclick = async () => { 
+  await navigator.clipboard.writeText(contract);
+  alert('Contract copied!');
+};
+
+document.getElementById('addToWallet').onclick = async () => { 
+  if (!window.ethereum) return alert('Open in a Web3 wallet (MetaMask) to add the token.');
+  try { 
+    const wasAdded = await window.ethereum.request({
+      method: 'wallet_watchAsset',
+      params: {
+        type: 'ERC20',
+        options: {
+          address: contract,
+          symbol: 'AUR',
+          decimals: 18,
+          image: location.origin + '/img/logo-512.png'
+        },
+      },
+    });
+    if (wasAdded) alert('AUR added to wallet!');
+  } catch(e){ alert('Could not add token: ' + e.message); }
+};
+</script>
+</body>
+</html>
